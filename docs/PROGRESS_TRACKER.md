@@ -1,6 +1,6 @@
 # Widian Marketing Website — Progress Tracker
 
-**Last updated:** 24 August 2026  
+**Last updated:** 16 December 2026  
 **Overall status:** Discovery and specification  
 **Current milestone:** New repository setup and copy development
 
@@ -66,7 +66,7 @@
 | Security & Trust copy | 🔴 | Draft at `docs/copy/security-trust.md` (2026-08-24) shows only what's currently publishable — hosting, security-practice and assurance sections are Withhold and cannot be filled until Security/Legal produce approved facts; page may need to launch thin or be held back |
 | Book a Demo form copy | 🟡 | First draft complete at `docs/copy/book-a-demo.md` (renamed 2026-08-24 from `book-a-walkthrough.md`, `DECISIONS.md` D-025), reconciled to D-009 immediate-booking flow; calendar provider and named lead owner still unresolved |
 | Building Record page copy | ⬜ | New page added 2026-08-24 (D-022) — skeleton only at `docs/copy/building-record.md`; not yet through the content workflow, and the proposed drill-down levels need a data-model correction before drafting (see that file §4) |
-| Lead storage and communications design | 🟡 | Store: isolated marketing database (D-007). Email: Resend (D-008). Booking: immediate calendar selection (D-009). Named lead owner and retention/privacy basis (D-010, D-012) remain open pending privacy owner assignment |
+| Lead storage and communications design | 🟡 | Store: Mycel, superseding the isolated marketing database (D-038; was D-007). Email: Resend (D-008). Booking: immediate calendar selection (D-009). Named lead owner and retention/privacy basis (D-010, D-012) remain open pending privacy owner assignment |
 | Privacy/cookie copy | 🔴 | Skeleton drafts only at `docs/copy/privacy.md` and `docs/copy/cookies.md` (2026-08-24) — structurally blocked on privacy owner assignment (D-010, D-012), parked at user's direction; no legal content written |
 | Metadata matrix | ⬜ | Copywriter + SEO |
 | Search-intent and keyword research | ⬜ | Owner: user, to be completed separately outside this session (D-013); release-one sitemap stands as working URL set meanwhile |
@@ -117,7 +117,7 @@
 | Security & Trust | ⬜ | All claims approved |
 | Resources (`/resources`, `/resources/[slug]`) | 🟡 | Built 2026-08-24 (D-027) — file-based Markdown pipeline (`lib/resources.ts`, `content/resources/*.md`), index + article pages, sitemap/robots wired to only index once real articles exist. Automated gates pass. No real articles published yet — user is writing them now |
 | Book a Demo form | ⬜ | Success/error journey verified |
-| Lead API, storage and outbox | ⬜ | Durable, idempotent and recoverable |
+| Lead API, storage and outbox | 🟡 | Book a Demo form posts to Mycel (D-038): validated twice, rate-limited, robot and repeat sends discarded, saved before success is shown. Acknowledgement email and calendar booking not built |
 | Acknowledgement and internal routing | ⬜ | Delivery, bounce and failure paths tested |
 | Privacy/cookies/analytics | ⬜ | Privacy approval |
 | SEO foundations | ⬜ | Canonicals, metadata, sitemap, robots and structured data verified |
@@ -533,3 +533,10 @@
 **Next**
 
 - 
+
+### 2026-12-16 — Book a Demo enquiry form and approved privacy notice
+
+- `/book-a-demo` now has an enquiry form (`components/book-a-demo/DemoRequestForm.tsx`): arrange a demonstration or ask a question; name, work email, organisation, optional role, phone and message. Inline and summary errors with focus management, typed details kept on failure, success only after Mycel confirms the enquiry is saved. The email address stays as an alternative, and a `noscript` note covers visitors without JavaScript.
+- Enquiries go to Mycel (D-038). The privacy notice names Widian Tech Ltd as the data controller, is marked approved (v1.0, now indexed), says the site's only form is this one, adds role and phone to the data collected, and says where form enquiries are held.
+- Gates run: TypeScript, ESLint, Vitest (41 passed), production build, desktop and phone inspection of `/book-a-demo` and `/privacy`, client-side validation in the browser. Not run: a live submission (it would create a real lead in Widian's Mycel), keyboard-only and reduced-motion passes beyond focus handling, Playwright (not configured).
+
