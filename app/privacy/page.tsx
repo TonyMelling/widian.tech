@@ -23,7 +23,7 @@ const PROCESSING = [
   ],
   [
     "Enquiries you send us",
-    "Your name, email address, organisation and whatever you choose to write.",
+    "Your name, email address and organisation, your role and phone number if you give them, and whatever you choose to write.",
     "To reply, arrange a demonstration and manage any resulting business relationship.",
     "Legitimate interests (responding to business enquiries) and steps taken at your request before entering a contract.",
   ],
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
               is kept and what you can do about it.
             </p>
             <p className="mt-5 font-mono text-xs text-text-secondary">
-              {complete ? "Version 1.0" : "Draft 0.2"} · 25 October 2026
+              {complete ? "Version 1.0" : "Draft 0.3"} · 16 December 2026
             </p>
           </div>
         </header>
@@ -101,8 +101,9 @@ export default function PrivacyPage() {
                   administrator can tell you how your data is used there.
                 </p>
                 <p className="mt-4">
-                  widian.tech has no accounts, sign-up forms, contact forms, analytics or advertising. It does not set
-                  cookies; see the <Link className="font-semibold text-navy underline" href="/cookies">Cookie Notice</Link>.
+                  widian.tech has no accounts, sign-up forms, analytics or advertising. Its only form is the enquiry form on
+                  the <Link className="font-semibold text-navy underline" href="/book-a-demo">Book a Demo</Link> page. It does
+                  not set cookies; see the <Link className="font-semibold text-navy underline" href="/cookies">Cookie Notice</Link>.
                 </p>
               </section>
 
@@ -153,6 +154,11 @@ export default function PrivacyPage() {
                 <p className="mt-4">
                   Widian does not sell personal data. The site is hosted by Vercel Inc., which processes request data on
                   Widian&rsquo;s behalf. Enquiries sent by email are handled by Widian&rsquo;s email provider.
+                </p>
+                <p className="mt-4">
+                  Enquiries sent through the form on this site go to Mycel, the customer-relationship system Widian uses to
+                  reply to and keep track of enquiries. Mycel is provided by Calderix. Its database is held by Supabase in
+                  London, and its web service is hosted by Vercel.
                 </p>
                 <p className="mt-4">
                   Vercel is a US company and may process request data outside the UK. Vercel states that it relies on the

@@ -22,15 +22,22 @@ export const SITE_FACTS: {
   securityEmail: string | null;
   privacyWordingApproved: boolean;
 } = {
-  controllerName: null,
+  controllerName: "Widian Tech Ltd",
   registeredAddress: null,
   companyNumber: null,
   privacyEmail: "info@widian.tech",
   contactEmail: "info@widian.tech",
   supportEmail: "support@widian.tech",
   securityEmail: "security@widian.tech",
-  privacyWordingApproved: false,
+  privacyWordingApproved: true,
 };
+
+/**
+ * Where the Book a Demo form sends enquiries: Widian's form in Mycel, the customer-relationship system run by
+ * Calderix (DECISIONS.md D-038). Mycel matches each enquiry to the person, organisation and any open deal, and
+ * gives the nominated owner a task to reply. Set to null to hide the form and show only the email address.
+ */
+export const ENQUIRY_ENDPOINT: string | null = "https://mycel.calderix.tech/api/forms/74a6585fa7912e63";
 
 /** Names of the privacy-notice facts that are still missing (empty once the notice can be published). */
 export function missingPrivacyFacts(facts = SITE_FACTS): string[] {

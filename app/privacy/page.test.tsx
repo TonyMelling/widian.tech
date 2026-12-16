@@ -4,26 +4,25 @@ import { missingPrivacyFacts } from "@/lib/site-config";
 import PrivacyPage, { metadata } from "./page";
 
 describe("PrivacyPage", () => {
-  it("describes only processing that exists and does not promise unbuilt systems", () => {
+  it("describes only processing that exists, including where form enquiries go", () => {
     render(<PrivacyPage />);
-    expect(screen.getByText(/has no accounts, sign-up forms, contact forms, analytics or advertising/)).toBeInTheDocument();
-    expect(screen.queryByText(/Supabase/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/demo form/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/has no accounts, sign-up forms, analytics or advertising/)).toBeInTheDocument();
+    expect(screen.getByText(/go to Mycel, the customer-relationship system/)).toHaveTextContent("Supabase in London");
+    expect(screen.getAllByRole("link", { name: "Book a Demo" }).length).toBeGreaterThan(0);
   });
 
-  it("keeps missing controller facts visible rather than inventing them", () => {
+  it("names the confirmed data controller and invents no company details", () => {
     render(<PrivacyPage />);
-    expect(screen.getByText("Required before publication")).toBeInTheDocument();
-    expect(screen.getByText(/legal name of the data controller/)).toBeInTheDocument();
-    expect(screen.queryByText(/Insert Widian/)).not.toBeInTheDocument();
-  });
-
-  it("stays unindexed until the controller and wording are confirmed, and uses the privacy mailbox", () => {
-    expect(metadata.robots).toMatchObject({ index: false });
-    render(<PrivacyPage />);
-    expect(screen.getByText(/confirmation of the privacy notice wording/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "info@widian.tech" })).toHaveAttribute("href", "mailto:info@widian.tech");
+    expect(screen.getAllByText("Widian Tech Ltd")[0].tagName).toBe("STRONG");
+    expect(screen.queryByText("Required before publication")).not.toBeInTheDocument();
     expect(screen.queryByText(/Company number|Registered office/)).not.toBeInTheDocument();
+  });
+
+  it("is indexed once approved, and uses the privacy mailbox", () => {
+    expect(metadata.robots).toMatchObject({ index: true });
+    render(<PrivacyPage />);
+    expect(screen.getByText(/Version 1\.0/)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "info@widian.tech" })[0]).toHaveAttribute("href", "mailto:info@widian.tech");
   });
 
   it("states the right to complain to Widian and to the ICO", () => {
