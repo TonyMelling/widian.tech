@@ -152,7 +152,7 @@ export function DemoRequestForm({ endpoint, contactEmail }: { endpoint: string; 
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex items-center justify-center rounded-sm bg-ember px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-ember-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex shrink-0 items-center justify-center rounded-sm bg-ember px-7 whitespace-nowrap py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-ember-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-wait disabled:opacity-70"
         >
           {busy ? "Sending…" : "Send enquiry"}
         </button>
